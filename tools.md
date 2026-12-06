@@ -3,11 +3,7 @@ layout: default
 title: Tools
 ---
 
-<div class="section-head" markdown="1">
-<p class="num">01 · Instruments</p>
-
 # Tools
-</div>
 
 Each instrument maintains its own documentation site in its own repo. These pages carry the install path, API-key setup, worked examples, screenshots, and troubleshooting that users actually need to get going. The Vector Lab umbrella site links to them.
 
@@ -93,7 +89,7 @@ Compares multiple embedding models' output geometries on the same inputs, with s
 </div>
 </div>
 
-Dual-panel close reading of two language models answering the same prompt, with annotation, token probabilities, and six analytical probes. The hermeneutic surface instrument of the family.
+Dual-panel close reading of two language models answering the same prompt, with annotation, token probabilities, and six analytical probes.
 
 </section>
 
@@ -125,7 +121,7 @@ Denoise trajectory, guidance sweep, latent neighbourhood, compositional bench. H
 </div>
 </div>
 
-Layer-by-layer weights, hidden states, attention, token embeddings, and precision-regime sweeps. The anatomical instrument of the lab, built on open weights where every layer can be read.
+Layer-by-layer weights, hidden states, attention, token embeddings, and precision-regime sweeps.
 
 </section>
 
@@ -140,7 +136,7 @@ Layer-by-layer weights, hidden states, attention, token embeddings, and precisio
 </div>
 </div>
 
-Intrinsic dimension, curvature, density, topology, with a political reading of what a manifold sediments, naturalises, or refuses. Measure and critique in one surface.
+Intrinsic dimension, curvature, density, topology, with a political reading of what a manifold sediments, naturalises, or refuses.
 
 </section>
 

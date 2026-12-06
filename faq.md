@@ -3,19 +3,11 @@ layout: default
 title: FAQ
 ---
 
-<div class="section-head" markdown="1">
-<p class="num">00 · FAQ</p>
-
 # Common problems across the lab
-</div>
 
 The cross-cutting problems that affect every tool. Provider-specific setup, with the exact failure each key causes, lives in each tool's own documentation.
 
-<div class="section-head" markdown="1">
-<p class="num">01 · API keys</p>
-
 ## Getting API keys
-</div>
 
 ### What's the easiest way to run the vector lab?
 
@@ -110,11 +102,7 @@ Clearing browser data or using a private window drops the keys from the browser.
 
 Research sessions are usually under a few cents each on paid providers, because the lab's tools send short texts (a few sentences per request, not full documents). An afternoon of exploratory work with OpenAI typically lands below a dollar. Large batches (Manifold Atlas protocols that embed hundreds of texts, for example) will push into the one-to-few-dollar range. Set spend limits in your provider dashboard before starting.
 
-<div class="section-head" markdown="1">
-<p class="num">02 · Ollama</p>
-
 ## Running Ollama
-</div>
 
 Ollama runs language and embedding models on your own machine, with no key and no account. Three tools can use it in place of a hosted provider: Manifold Atlas and Manifoldscope (embeddings) and LLMbench (chat). Vectorscope, Theoryscope and Diffusion Atlas load their models directly and do not use Ollama.
 
@@ -177,11 +165,7 @@ Pull any of these with `ollama pull <model>`. Each tool's docs give the full rea
 
 All of these are free, all run locally, none send data anywhere.
 
-<div class="section-head" markdown="1">
-<p class="num">03 · Other common questions</p>
-
 ## Everything else
-</div>
 
 ### When was the Vector Lab started, and how has it developed?
 

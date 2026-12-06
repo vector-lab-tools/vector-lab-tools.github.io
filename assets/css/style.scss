@@ -237,40 +237,6 @@ h3 {
 
 p { margin: 0 0 1.1em; }
 
-// Eyebrow + section-head pattern
-.eyebrow {
-  font-family: $mono;
-  font-size: 0.74rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--vl-sand);
-  margin: 0 0 0.75rem;
-}
-
-.section-head {
-  display: grid;
-  grid-template-columns: 180px 1fr;
-  gap: 2rem;
-  margin: 3.5rem 0 1.5rem;
-
-  .num {
-    font-family: $mono;
-    font-size: 0.74rem;
-    letter-spacing: 0.2em;
-    color: var(--vl-sand);
-    padding-top: 0.9rem;
-    text-transform: uppercase;
-  }
-
-  h2 { margin: 0; padding: 0; border: 0; }
-
-  @media (max-width: 900px) {
-    grid-template-columns: 1fr;
-    gap: 0.6rem;
-    .num { padding-top: 0; }
-  }
-}
-
 blockquote {
   border-left: 3px solid var(--vl-blue);
   margin: 1.5rem 0;
@@ -319,7 +285,7 @@ hr { border: 0; border-top: 1px solid var(--vl-rule); margin: 3rem 0; }
 
 // Content
 
-.content { padding-block: 2rem 4rem; }
+.content { padding-block: 2rem 4rem; overflow-wrap: break-word; }
 
 @media (max-width: 600px) {
   .wrap { padding-inline: 1.1rem; }
@@ -416,20 +382,8 @@ hr { border: 0; border-top: 1px solid var(--vl-rule); margin: 3rem 0; }
 .tool-card {
   background: var(--vl-surface-alt);
   border: 1px solid var(--vl-rule);
-  border-top: 3px solid var(--vl-sand);
   padding: 1.1rem 1.2rem 1.2rem;
   border-radius: 14px;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
-
-  &:hover { transform: translateY(-2px); }
-
-  &:hover {
-    box-shadow: var(--vl-card-shadow);
-  }
-
-  &.comparative {
-    border-top-color: var(--vl-burgundy);
-  }
 
   .tool-icon {
     width: 32px;
@@ -462,6 +416,7 @@ hr { border: 0; border-top: 1px solid var(--vl-rule); margin: 3rem 0; }
   }
 
   p { margin: 0; font-size: 0.88rem; line-height: 1.5; }
+  p a { white-space: nowrap; }
 }
 
 // Tool deep-dive header (per-tool pages)
@@ -566,8 +521,6 @@ hr { border: 0; border-top: 1px solid var(--vl-rule); margin: 3rem 0; }
   border-radius: 14px;
   padding: 1.15rem 1.3rem;
 
-  .eyebrow { margin: 0 0 0.3rem; }
-
   h3 {
     font-style: normal;
     color: var(--vl-text);
@@ -577,6 +530,7 @@ hr { border: 0; border-top: 1px solid var(--vl-rule); margin: 3rem 0; }
 
   p { font-size: 0.93rem; line-height: 1.5; margin: 0 0 0.5rem; }
   p:last-child { margin-bottom: 0; }
+  .card-label { font-size: 0.85rem; color: var(--vl-muted); margin: 0 0 0.2rem; }
 }
 
 // Get started: onboarding steps
@@ -586,27 +540,32 @@ hr { border: 0; border-top: 1px solid var(--vl-rule); margin: 3rem 0; }
   padding: 0;
   margin: 1.5rem 0 2rem;
   counter-reset: step;
-  display: grid;
-  gap: 1rem;
 }
 
 .step {
-  background: var(--vl-surface);
-  border: 1px solid var(--vl-rule);
-  border-left: 3px solid var(--vl-blue);
-  border-radius: 14px;
-  padding: 1.25rem 1.5rem;
+  position: relative;
+  counter-increment: step;
+  border-top: 1px solid var(--vl-rule);
+  padding: 1.4rem 0 1.4rem 2.5rem;
 
-  .eyebrow { margin: 0 0 0.3rem; }
+  &:first-child { border-top: 0; padding-top: 0; }
 
   h3 {
     font-style: normal;
     color: var(--vl-text);
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.1rem;
     font-size: 1.45rem;
+
+    &::before {
+      content: counter(step) ".";
+      font-variant-numeric: lining-nums;
+      position: absolute;
+      left: 0;
+    }
   }
 
   p { margin: 0 0 0.6rem; font-size: 0.98rem; }
+  .step-when { font-size: 0.9rem; color: var(--vl-muted); margin: 0 0 0.5rem; }
 
   .step-links,
   .step-list {
@@ -683,15 +642,6 @@ hr { border: 0; border-top: 1px solid var(--vl-rule); margin: 3rem 0; }
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-
-  &:hover {
-    border-color: var(--vl-blue);
-    box-shadow: var(--vl-card-shadow);
-    transform: translateY(-2px);
-  }
-
-  .eyebrow { margin: 0 0 0.25rem; }
 
   h2 {
     font-family: $display;
@@ -710,6 +660,8 @@ hr { border: 0; border-top: 1px solid var(--vl-rule); margin: 3rem 0; }
     margin: 0;
     color: var(--vl-text);
   }
+
+  .card-label { font-size: 0.9rem; color: var(--vl-muted); margin-bottom: -0.5rem; }
 
   .path-primary {
     margin-top: 0.4rem;

@@ -18,11 +18,7 @@ Vector Lab is a toolkit of tools that give different ways of seeing into the man
 
 </section>
 
-<div class="section-head" markdown="1">
-<p class="num">01 · The family</p>
-
 ## The family
-</div>
 
 <div class="mermaid">
 graph TB
@@ -57,21 +53,21 @@ graph TB
   <img class="tool-icon" src="/assets/images/tools/manifold-atlas.svg" alt="">
   <h3><a href="https://vector-lab-tools.github.io/manifold-atlas/">Manifold Atlas</a></h3>
   <p class="object">Object: output embeddings across models.</p>
-  <p>Concept distance, negation gauge, hegemony compass, silence detector, agonism test, vector logic. The comparative cartographic instrument. <a href="https://vector-lab-tools.github.io/manifold-atlas/">Docs →</a></p>
+  <p>Concept distance, negation gauge, hegemony compass, silence detector, agonism test, vector logic. <a href="https://vector-lab-tools.github.io/manifold-atlas/">Docs →</a></p>
 </article>
 
 <article class="tool-card comparative">
   <img class="tool-icon" src="/assets/images/tools/llmbench.svg" alt="">
   <h3><a href="https://vector-lab-tools.github.io/LLMbench/">LLMbench</a></h3>
   <p class="object">Object: generated prose across models.</p>
-  <p>Dual-panel close reading, annotation, logprobs, probability visualisation. The hermeneutic surface instrument. <a href="https://vector-lab-tools.github.io/LLMbench/">Docs →</a></p>
+  <p>Dual-panel close reading, annotation, logprobs, probability visualisation. <a href="https://vector-lab-tools.github.io/LLMbench/">Docs →</a></p>
 </article>
 
 <article class="tool-card comparative">
   <img class="tool-icon" src="/assets/images/tools/diffusion-atlas.svg" alt="">
   <h3><a href="https://vector-lab-tools.github.io/diffusionatlas/">Diffusion Atlas (alpha)</a></h3>
   <p class="object">Object: generative trajectories and compositional fidelity across diffusion image models.</p>
-  <p>Denoise trajectory, guidance sweep, latent neighbourhood, compositional bench. Atlas and Bench registers in one instrument. <a href="https://vector-lab-tools.github.io/diffusionatlas/">Docs →</a></p>
+  <p>Denoise trajectory, guidance sweep, latent neighbourhood, compositional bench. <a href="https://vector-lab-tools.github.io/diffusionatlas/">Docs →</a></p>
 </article>
 
 </div>
@@ -84,21 +80,21 @@ graph TB
   <img class="tool-icon" src="/assets/images/tools/vectorscope.svg" alt="">
   <h3><a href="https://vector-lab-tools.github.io/vectorscope/">Vectorscope (beta)</a></h3>
   <p class="object">Object: a single open-weight model.</p>
-  <p>Layer-by-layer weights, hidden states, attention, precision regimes. The anatomical instrument of the lab. <a href="https://vector-lab-tools.github.io/vectorscope/">Docs →</a></p>
+  <p>Layer-by-layer weights, hidden states, attention, precision regimes. <a href="https://vector-lab-tools.github.io/vectorscope/">Docs →</a></p>
 </article>
 
 <article class="tool-card scope">
   <img class="tool-icon" src="/assets/images/tools/manifoldscope.svg" alt="">
   <h3><a href="https://vector-lab-tools.github.io/manifoldscope/">Manifoldscope (beta)</a></h3>
   <p class="object">Object: a single manifold.</p>
-  <p>Intrinsic dimension, curvature, density, topology, and the political reading of what a geometry sediments or refuses. Measure and critique bound together. <a href="https://vector-lab-tools.github.io/manifoldscope/">Docs →</a></p>
+  <p>Intrinsic dimension, curvature, density, topology, and the political reading of what a geometry sediments or refuses. <a href="https://vector-lab-tools.github.io/manifoldscope/">Docs →</a></p>
 </article>
 
 <article class="tool-card scope">
   <img class="tool-icon" src="/assets/images/tools/theoryscope.svg" alt="">
   <h3><a href="https://vector-lab-tools.github.io/theoryscope/">Theoryscope (beta)</a></h3>
   <p class="object">Object: a corpus of theoretical texts.</p>
-  <p>Renormalisation-group flow, eigendirections, fixed points, universality classes. A navigable geometry of theory space. <a href="https://vector-lab-tools.github.io/theoryscope/">Docs →</a></p>
+  <p>Renormalisation-group flow, eigendirections, fixed points, universality classes. <a href="https://vector-lab-tools.github.io/theoryscope/">Docs →</a></p>
 </article>
 
 </div>
@@ -115,11 +111,7 @@ graph TB
 
 </div>
 
-<div class="section-head" markdown="1">
-<p class="num">02 · Theoretical background</p>
-
 ## Theoretical background
-</div>
 
 <blockquote class="epigraph">
 <p>Neither machines nor programs are black boxes; they are artifacts that have been designed, both hardware and software, and we can open them up and look inside. We can relate their structure to their behavior and draw many lessons.</p>
@@ -132,11 +124,7 @@ The result is a set of instruments that do things other research tools do not. V
 
 The tools are designed to explore the new media-theoretic terrain of AI, which are listed in each repository's documentation and developed in the essays that motivate them. Critical work on large language models has, for a decade, been constrained by a tooling deficit. Either work with commercial APIs, and accept the interpretive costs, or do without tools and write essays that assert what a geometry looks like without ever seeing one. Vector Lab is an attempt to close that gap, to produce instruments that are continuous with the theoretical project rather than imported from outside it, and to make them public so that others can use, extend, or disagree with the work they do.
 
-<div class="section-head" markdown="1">
-<p class="num">03 · How the instruments relate</p>
-
 ## How the instruments relate
-</div>
 
 The instruments work at two scales and across two modalities. The single-model scopes are anatomical: they open one object (a model, a manifold, a corpus) and read its internal geometry at depth. The comparative tools are cartographic: they survey across many objects (across language models, across diffusion models, across generated outputs) and ask what each kind of geometry has naturalised. Anatomical and cartographic readings are complementary; a finding flagged at the comparative level is sharpened by an anatomical attestation, and an anatomical reading needs the comparative ground to know whether what it has found is local or generic.
 
@@ -144,11 +132,7 @@ The modality split is doing work too. Language models and diffusion models share
 
 Generated prose is the hermeneutic surface that sits above the geometric work. It is the level at which models are usually encountered, and it is often the presentation layer for findings that begin lower down: a claim tested geometrically can be illustrated, read closely, and compared across models in prose form.
 
-<div class="section-head" markdown="1">
-<p class="num">04 · Further reading</p>
-
 ## Further reading
-</div>
 
 <blockquote class="epigraph">
 <p>Whilst voltage is the physical materiality of the digital configuration, vector space is a form of mathematical materiality, a materiality of relation rather than substance which creates the conditions of possibility for new forms of computation I call vector theory.</p>
@@ -212,30 +196,18 @@ Wider background in media theory, critical theory of technology, and the pre-his
 - Weizenbaum, J. (1976) *Computer Power and Human Reason: From Judgment to Calculation*. San Francisco: Freeman.
 - Winner, L. (1980) ‘Do Artifacts Have Politics?’, *Daedalus*, 109(1), pp. 121–136.
 
-<div class="section-head" markdown="1">
-<p class="num">05 · Using the tools</p>
-
 ## Using the tools
-</div>
 
-Each repository contains full documentation, dependencies, and setup instructions. Tools are research instruments and are offered as-is under permissive licences. If Vector Lab tools support published research, please cite the specific tool and version, and cite the relevant theoretical essays where the claims being tested are developed.
-
-<div class="section-head" markdown="1">
-<p class="num">06 · References</p>
+Each repository contains full documentation, dependencies, and setup instructions. Tools are research instruments and are offered as-is under the GNU General Public License, version 3 or later. If Vector Lab tools support published research, please cite the [*Vector Theory*](https://doi.org/10.1007/s13347-026-01162-w) article first, then the specific tool and version, and any of the theoretical essays where the claims being tested are developed. The [FAQ]({{ '/faq.html' | relative_url }}#how-do-i-cite-the-lab) gives the full references.
 
 ## References
-</div>
 
 - Ashby, W. R. (1956) *An Introduction to Cybernetics*. London: Chapman & Hall.
 - Berry, D. M. (2026) '[Vector Theory](https://doi.org/10.1007/s13347-026-01162-w)', *Philosophy & Technology*. Available at: <https://doi.org/10.1007/s13347-026-01162-w>.
 - Haugeland, J. (ed.) (1981) *Mind Design: Philosophy, Psychology, Artificial Intelligence*. Cambridge, MA: The MIT Press.
 - Newell, A. and Simon, H. A. (1987) 'Computer Science as Empirical Inquiry: Symbols and Search', in Haugeland, J. (ed.) *Mind Design: Philosophy, Psychology, Artificial Intelligence*. Cambridge, MA: The MIT Press, pp. 35–66. Originally the tenth Turing Award Lecture, *Communications of the ACM* 19(3), March 1976, pp. 113–126.
 
-<div class="section-head" markdown="1">
-<p class="num">07 · Related</p>
-
 ## Related
-</div>
 
 <div class="related">
   <a href="https://vector-humanities.github.io">

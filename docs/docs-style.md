@@ -21,7 +21,7 @@ One Google Fonts `<link>` with `preconnect` and `display=swap`.
 
 - Display (hero, h1, h2, h3): **Cormorant Garamond**
 - Body: **Source Serif 4**
-- Eyebrows, labels, code, captions: **IBM Plex Mono**
+- Code, captions: **IBM Plex Mono**. Labels inside cards are set in the body face.
 
 
 ## Colour tokens
@@ -62,8 +62,8 @@ The media query follows the operating system. The attribute selector lets the to
 Order on the landing page:
 
 1. **Sticky header** (`backdrop-filter: blur`). Wordmark left; section anchor-nav plus the theme-toggle button (moon/sun SVGs) right.
-2. **Hero**, two columns on desktop, one on mobile. Left: a mono eyebrow (`Vector Lab · a research instrument`), an `h1` wordmark in Cormorant Garamond with one word emphasised in the accent, a one-line lede, a sub of about 40 words, then CTA buttons. Right: the tool's strongest screenshot, framed. A visualisation tool may lead with its own image or a live canvas instead of a screenshot.
-3. **Numbered sections.** Each opens with a mono eyebrow numeral, then the heading: `<p class="num">01 · About</p>` above an `h2`. Typical run: About, a feature tour, a worked example, Setup.
+2. **Hero**, two columns on desktop, one on mobile. Left: a small line in the body face, sentence case, muted (`Vector Lab · a research instrument`, with "Vector Lab" linked to the hub), an `h1` wordmark in Cormorant Garamond with one word emphasised in the accent, a one-line lede, a sub of about 40 words, then CTA buttons. Right: the tool's strongest screenshot, framed. A visualisation tool may lead with its own image or a live canvas instead of a screenshot.
+3. **Sections.** Each opens with a plain `h2`. No numbered or monospace label above or beside it (changed 2026-12-06; earlier versions of this note asked for `01 · About`). If a label held something the heading lacks, move it into the heading: `LLMbench: reading generated text`. Typical run: About, a feature tour, a worked example, Setup.
 4. **Footer.** A `part of Vector Lab` text link to the hub, licence, and the main nav links.
 
 Wrap width about 1060px.
@@ -71,7 +71,7 @@ Wrap width about 1060px.
 **Way back to the hub.** Every tool page links back to https://vector-lab-tools.github.io/ in three places, so one is always on screen:
 
 1. A `← Vector Lab` breadcrumb in the sticky header, top-left, above the tool wordmark. Small mono, uppercase, muted, accent on hover. It is a separate link from the wordmark: the wordmark goes to the docs home (`#top` on a single-page site, `index.html` on a multi-page one), and the breadcrumb is the only link that leaves the tool. On a multi-page site the breadcrumb goes on every page, not only the index, since readers arrive at deep pages from search. Set `white-space: nowrap` on the wordmark, or a long name breaks onto two lines at 375px; check at phone width.
-2. The hero eyebrow's "Vector Lab" made a visible link, since it already names the family.
+2. The "Vector Lab" in the small line above the hero `h1` made a visible link, since it already names the family.
 3. The footer link.
 
 Never put the hub link in the main nav row: on mobile it either overflows or is hidden, exactly where a reader is most lost. Use the text breadcrumb, not an icon, as the baseline; a tool that shows the parent mark may add it, but not every tool does.
@@ -90,6 +90,17 @@ The mark is an inverted triangle built from three overlapping beams in three sli
 **Caveat for apps with a manual light/dark toggle.** An `<img>`-loaded SVG resolves `prefers-color-scheme` against the operating system, not the embedding document, so the theme-aware inline-style favicon only tracks an app's theme if that app follows the OS preference. An app with a manual toggle should use the dark-asset swap pattern instead: ship both `logo-mark.svg` and the `dark/logo-mark.svg` sibling and swap the `src` attribute when the user toggles. The hub carries both for this reason.
 
 CTA buttons are pills: the primary one is filled with the accent (`Open the app`), the rest outlined.
+
+
+## Labels, cards and steps
+
+Reference implementation: the hub's Get started and Teaching pages.
+
+- **Labels inside a card** stay only if they carry information, such as a time or a step (`Activity 1 · about 15 minutes`). Set them at about 0.85rem in the body face, muted, sentence case, with no letter-spacing.
+- **Cards** are for choosing between things: a tool, an activity, a path. Use a plain 1px border, with no coloured top or side edge.
+- **A sequence is a numbered list**, with a rule between steps and no boxes.
+- **Hover movement and shadow** only where the whole card is a link.
+- **Card copy says what the tool does.** Leave out lines that characterise it, such as "The hermeneutic surface instrument".
 
 
 ## Screenshots
@@ -143,7 +154,7 @@ A short inline script sets `data-theme` on `<html>` from `localStorage`, and the
 - An asset path that points outside `docs/` (for example `../public/favicon.svg`) 404s on Pages. Keep every reference relative to `docs/`, or inline a `data:` URI favicon.
 - Heavy full-resolution PNGs make the page slow. Use the WebP thumbnails above.
 - No Jekyll is involved. Add `docs/.nojekyll` only if a directory with a leading underscore is introduced, which Pages' Jekyll would otherwise strip.
-- Two-column hero collapses to one column on mobile. A wide `<pre>` scrolls on its x-axis rather than overflowing the page. A provider-card grid wraps to fewer columns on a phone.
+- Two-column hero collapses to one column on mobile. A wide `<pre>` scrolls on its x-axis rather than overflowing the page. A web address printed in full needs `overflow-wrap: break-word` on its container. A provider-card grid wraps to fewer columns on a phone.
 
 
 ## Multi-page sites
