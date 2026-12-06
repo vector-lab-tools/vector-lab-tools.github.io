@@ -30,10 +30,10 @@ Copy verbatim. Change only the accent group per tool.
 
 ```css
 :root{
-  --bg:#f6f2e9; --surface:#fffdf8; --surface-alt:#efe7d8;
-  --ink:#141518; --muted:#5b5d66;
+  --bg:#ffffff; --surface:#ffffff; --surface-alt:#f5f6f8;
+  --ink:#181818; --muted:#5a5d68;
   --accent:#9a2d2d; --accent-hover:#7a2222; --accent-text:#8a2727; --on-accent:#fff;
-  --rule:#e2d9c8;
+  --rule:#e2e4ea;
   --serif:"Source Serif 4",Georgia,serif;
   --display:"Cormorant Garamond",Georgia,serif;
   --mono:"IBM Plex Mono",Menlo,monospace;
@@ -41,9 +41,9 @@ Copy verbatim. Change only the accent group per tool.
 }
 ```
 
-The neutrals (`--bg`, `--surface`, `--surface-alt`, `--ink`, `--muted`, `--rule`) stay fixed across tools. The accent is the one per-tool token: set `--accent`, `--accent-hover`, `--accent-text` (a darkened accent for small type on cream) and `--on-accent` from the tool's own colour. LLMbench uses burgundy; other tools pick their own.
+The neutrals (`--bg`, `--surface`, `--surface-alt`, `--ink`, `--muted`, `--rule`) stay fixed across tools. The accent is the one per-tool token: set `--accent`, `--accent-hover`, `--accent-text` (a darkened accent for small type) and `--on-accent` from the tool's own colour. LLMbench uses burgundy; other tools pick their own.
 
-Give `body` an explicit `background: var(--bg)`.
+Give `body` an explicit `background: var(--bg)`. The light ground is white, with the same neutrals as the hub (changed 2026-12-06; earlier versions of this note used a cream ground). With `--bg` and `--surface` both white, a card is marked by its 1px border. Check that every accent still reads at small sizes on white.
 
 Dark mode is defined twice, with the same overrides each time (dark ground around `#0d0b12`, a lighter accent):
 
@@ -90,6 +90,11 @@ The mark is an inverted triangle built from three overlapping beams in three sli
 **Caveat for apps with a manual light/dark toggle.** An `<img>`-loaded SVG resolves `prefers-color-scheme` against the operating system, not the embedding document, so the theme-aware inline-style favicon only tracks an app's theme if that app follows the OS preference. An app with a manual toggle should use the dark-asset swap pattern instead: ship both `logo-mark.svg` and the `dark/logo-mark.svg` sibling and swap the `src` attribute when the user toggles. The hub carries both for this reason.
 
 CTA buttons are pills: the primary one is filled with the accent (`Open the app`), the rest outlined.
+
+
+## Anchor links
+
+The header is sticky, so a linked section needs an offset or its heading lands underneath. Set `scroll-padding-top` on `html`, or `scroll-margin-top` on the sections (LLMbench 7c45a91), and check one anchor at full width and at 375px.
 
 
 ## Labels, cards and steps

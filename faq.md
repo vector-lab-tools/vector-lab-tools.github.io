@@ -36,8 +36,8 @@ Install **Ollama** locally and pull two models: an embedding model (`nomic-embed
 <div class="key-card">
   <h4><a href="https://vector-lab-tools.github.io/manifoldscope/">Manifoldscope</a></h4>
   <dl>
-    <dt>Keys</dt><dd>None by default. Hosted embedding providers are optional.</dd>
-    <dt>Free route</dt><dd>Built in: MiniLM through sentence-transformers. Ollama also works.</dd>
+    <dt>Keys</dt><dd>None.</dd>
+    <dt>Free route</dt><dd>Runs as it is: the embedding model runs locally through sentence-transformers.</dd>
   </dl>
 </div>
 
@@ -90,13 +90,16 @@ Install **Ollama** locally and pull two models: an embedding model (`nomic-embed
 
 ### Are my keys sent anywhere I'm not expecting?
 
-Keys are stored in your browser's `localStorage`, not on any Vector Lab server. What happens next depends on the tool and the provider:
+Keys you type into a tool are kept in your browser's `localStorage`, not on any Vector Lab server. Two tools can also keep a copy on your own computer when you run them locally, in a file called `.env.local` in the project folder. Manifold Atlas writes it automatically; Diffusion Atlas writes it if you click **Save to .env.local**. Git ignores the file, so it is not uploaded with the code.
+
+Where a key goes when you use it depends on the tool:
 
 - **Hosted apps** (LLMbench, for example, served from Vercel): a hosted-provider key can pass through the app's own serverless function, which forwards the request to the provider and keeps no copy of the key or the request. Each tool's FAQ states its own route.
-- **Locally-run tools** (Vectorscope, Manifoldscope, Theoryscope, running on `http://localhost:3000` through `npm run dev`): the browser calls the provider directly; nothing transits a Vector Lab server at any point.
-- **Ollama, in either case**: no key is involved, and nothing leaves your machine.
+- **Tools running on your own computer** (Theoryscope, Diffusion Atlas, or a local copy of LLMbench or Manifold Atlas): the request goes through the tool's own server on your machine to the provider. Nothing passes through a Vector Lab server.
+- **Vectorscope**: a Hugging Face token is entered through Hugging Face's own login command, not in the tool.
+- **Ollama**: no key is involved, and nothing leaves your machine.
 
-Clearing browser data or using a private window drops the keys from the browser. The lab operates no persistent store of them.
+Clearing browser data removes the keys from the browser. If the tool has also written `.env.local`, delete that file too, or the keys will be loaded from it again. The lab operates no persistent store of them.
 
 ### How much does hosted use cost in practice?
 
@@ -104,7 +107,7 @@ Research sessions are usually under a few cents each on paid providers, because 
 
 ## Running Ollama
 
-Ollama runs language and embedding models on your own machine, with no key and no account. Three tools can use it in place of a hosted provider: Manifold Atlas and Manifoldscope (embeddings) and LLMbench (chat). Vectorscope, Theoryscope and Diffusion Atlas load their models directly and do not use Ollama.
+Ollama runs language and embedding models on your own machine, with no key and no account. Two tools can use it in place of a hosted provider: Manifold Atlas (embeddings) and LLMbench (chat). Vectorscope, Manifoldscope, Theoryscope and Diffusion Atlas load their models directly and do not use Ollama.
 
 ### Install and pull models
 
@@ -114,7 +117,7 @@ Ollama runs language and embedding models on your own machine, with no key and n
    ollama pull nomic-embed-text
    ollama pull llama3.2
    ```
-   `nomic-embed-text` is the embedding default for Manifold Atlas and Manifoldscope. `llama3.2` is the chat default for LLMbench, and is also what Manifold Atlas's Manifold Scan feature uses to generate related terms.
+   `nomic-embed-text` is the embedding default for Manifold Atlas. `llama3.2` is the chat default for LLMbench, and is also what Manifold Atlas's Manifold Scan feature uses to generate related terms.
 3. `ollama serve` (if it is not already running as a background service).
 
 ### The origins problem
@@ -147,7 +150,7 @@ Safari is fine against a local copy on `localhost:3000`, where both sides share 
 
 ### Which Ollama model should I pick?
 
-**Embedding models** (Manifold Atlas, Manifoldscope)
+**Embedding models** (Manifold Atlas)
 
 - `nomic-embed-text` (262 MB): the default, if you pull only one.
 - For comparison across models in Manifold Atlas, pull three whose floors are far apart, since agreement between near-identical geometries is not evidence of anything: `all-minilm` (44 MB, lowest floor), `nomic-embed-text` (mid floor), `snowflake-arctic-embed` (638 MB, highest floor). If disk is tight, `all-minilm` and `granite-embedding` together come to 104 MB and still span a usable range.
@@ -199,7 +202,13 @@ Yes, if every provider you have configured is local (Ollama). After the tool's p
 
 ### The tool produces a different result each time I run it. Is that a bug?
 
-No. Language and embedding model outputs are stochastic by default. Many of the lab's tools expose a temperature control (LLMbench, Diffusion Atlas) or a seed (Diffusion Atlas, Vectorography). Reproducing a specific result means fixing the seed and temperature explicitly.
+It depends on what the tool is measuring.
+
+- **Generated text** varies by default: the same prompt can give different words each time. LLMbench has a temperature control, and a lower setting reduces the variation.
+- **Generated images** start from random noise. In Diffusion Atlas, keep the model, prompt, seed, steps and guidance the same to repeat an image.
+- **Embeddings** should not vary: the same text in the same embedding model gives practically the same result each time. If a Manifold Atlas measurement changes between runs, check that the model and the text are the same.
+
+Providers also update hosted models, so record the model and the date with any result you keep.
 
 ### How do I cite the lab?
 
